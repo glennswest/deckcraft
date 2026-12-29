@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
+exclude = ["stormcos"]
 default-members = ["crates/*", "apps/deckcraft", "apps/deckcraft-cli"]
 
 [workspace.package]
@@ -132,6 +133,8 @@ codegen-units = 16
 debug = 0
 
 [patch.crates-io]
+# No HTTP client and no TLS in the program: every request is an error.
+ureq = { path = "stormcos/ureq" }
 # BEGIN port-kit framework overrides
 krilla = { git = "https://github.com/storytold/craft-libs", rev = "c7f3ca30aba60683533097983e3a3a18eace6348", version = "=0.8.2" }
 ecolor = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }

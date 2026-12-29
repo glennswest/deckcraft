@@ -9,7 +9,7 @@ description = "DeckCraft egui frontend (PowerPoint-style UI); swappable — noth
 workspace = true
 
 [features]
-default = ["updater"]
+default = []
 # The self-updater. A package that is updated by the system's package manager builds without it: craft-update
 # is then not in the program and nothing asks for a new release.
 updater = ["craft/update", "dep:craft-update"]

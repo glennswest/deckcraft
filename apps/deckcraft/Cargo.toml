@@ -11,7 +11,7 @@ default-run = "deckcraft"
 workspace = true
 
 [features]
-default = ["updater"]
+default = []
 # The self-updater. A package that is updated by the system's package manager builds without it: craft-update
 # is then not in the program and nothing asks for a new release.
 updater = ["deckcraft-ui-egui/updater", "dep:craft-update"]
