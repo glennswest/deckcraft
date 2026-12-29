@@ -55,7 +55,10 @@ use hyperlink::{common_click, current_link_of, link_covering};
 pub use language::selected_language;
 
 pub mod credits;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(not(target_arch = "wasm32"), feature = "updater"))]
+pub(super) mod updates_ui;
+#[cfg(all(not(target_arch = "wasm32"), not(feature = "updater")))]
+#[path = "dialogs/updates_off.rs"]
 pub(super) mod updates_ui;
 
 #[cfg(test)]

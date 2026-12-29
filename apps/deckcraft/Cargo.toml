@@ -10,6 +10,12 @@ default-run = "deckcraft"
 [lints]
 workspace = true
 
+[features]
+default = ["updater"]
+# The self-updater. A package that is updated by the system's package manager builds without it: craft-update
+# is then not in the program and nothing asks for a new release.
+updater = ["deckcraft-ui-egui/updater", "dep:craft-update"]
+
 [dependencies]
 craft-nightly = { workspace = true }
 deckcraft-engine = { workspace = true }
@@ -30,7 +36,7 @@ thiserror = { workspace = true }
 winresource = "0.1"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-craft-update = { workspace = true }
+craft-update = { workspace = true, optional = true }
 rfd = { workspace = true }
 image = { workspace = true }
 cpal = { git = "https://github.com/storytold/cpal", rev = "ec472292dccc9969d9dfe407adc605b5e61f1e04" }

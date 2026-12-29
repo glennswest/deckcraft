@@ -330,6 +330,7 @@ fn main() -> eframe::Result {
     let logger = logs::install(NAMES);
     logs::crash::install("DeckCraft", env!("CARGO_PKG_VERSION"), None);
     // Nightly is managed by ArtCraft Launcher: no stable self-update helper runs in it.
+    #[cfg(feature = "updater")]
     if !nightly
         && let Some(done) = craft_update::self_update::finish(&deckcraft_ui_egui::UPDATE_APP, &std::env::args_os().skip(1).collect::<Vec<_>>())
     {
